@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -46,6 +46,15 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/fold/foldgutter.min.css"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/matchesonscrollbar.min.css"
+    />
+
     <style>
       body,
       html {
@@ -56,9 +65,7 @@
         flex-direction: column;
         background: #263238;
         color: #eceff1;
-        transition:
-          background-color 0.3s,
-          color 0.3s;
+        transition: background-color 0.3s, color 0.3s;
       }
       body.light {
         background: #f5f5f5;
@@ -110,9 +117,7 @@
         border-radius: 8px;
         overflow: hidden;
         background: #263238;
-        transition:
-          background-color 0.3s,
-          border-color 0.3s;
+        transition: background-color 0.3s, border-color 0.3s;
       }
       body.light .editor-wrapper {
         background: white;
@@ -138,9 +143,7 @@
         height: 100%;
         background: #263238;
         color: #eceff1;
-        transition:
-          background-color 0.3s,
-          color 0.3s;
+        transition: background-color 0.3s, color 0.3s;
         font-size: 14px;
       }
       body.light .CodeMirror {
@@ -245,6 +248,64 @@
         padding: 0;
         border-radius: 50%;
       }
+
+      .CodeMirror-dialog {
+        background: #37474f;
+        color: #eceff1;
+        border: 1px solid #455a64;
+        border-radius: 6px;
+        padding: 8px 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      }
+
+      body.light .CodeMirror-dialog {
+        background: #f5f5f5;
+        color: #263238;
+        border-color: #ccc;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .CodeMirror-dialog input {
+        background: #263238;
+        color: #eceff1;
+        border: 1px solid #455a64;
+        border-radius: 4px;
+        padding: 4px 8px;
+        margin: 0 8px;
+        font-family: monospace;
+        font-size: 14px;
+      }
+
+      body.light .CodeMirror-dialog input {
+        background: white;
+        color: #263238;
+        border-color: #ccc;
+      }
+
+      .CodeMirror-dialog input:focus {
+        outline: none;
+        border-color: #81c784;
+      }
+
+      .CodeMirror-search-match {
+        background: #ffeb3b;
+        color: #263238;
+        border-radius: 2px;
+      }
+
+      .CodeMirror-searching {
+        background-color: #fff3e0;
+        color: #263238;
+      }
+
+      body:not(.light) .CodeMirror-searching {
+        background-color: #3e2723;
+        color: #ffab40;
+      }
+
+      .CodeMirror-search-match-scrollbar {
+        background: #ffeb3b;
+      }
     </style>
   </head>
   <body>
@@ -296,6 +357,12 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/fold/foldcode.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/fold/foldgutter.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/fold/brace-fold.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/searchcursor.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/search.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/matchesonscrollbar.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/scroll/annotatescrollbar.min.js"></script>
+
     <script>
       const leftTextarea = document.getElementById("leftEditor");
       const rightTextarea = document.getElementById("rightEditor");
@@ -325,6 +392,16 @@
         foldGutter: true,
         gutters: ["CodeMirror-linenumbers", "CodeMirror-foldgutter"],
         viewportMargin: Infinity,
+        extraKeys: {
+          "Ctrl-F": "findPersistent",
+          "Cmd-F": "findPersistent",
+          "Ctrl-H": "replace",
+          "Cmd-H": "replace",
+          F3: "findNext",
+          "Shift-F3": "findPrev",
+          "Ctrl-G": "jumpToLine",
+          "Cmd-G": "jumpToLine",
+        },
       };
 
       let leftEditor = CodeMirror.fromTextArea(leftTextarea, editorOptions);

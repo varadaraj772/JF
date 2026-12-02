@@ -1,0 +1,26 @@
+# JSON Formatter (jsonformatter.varada.me)
+
+> Fast, lightweight, ad-free, 100% client-side JSON formatter, minifier, validator, and viewer.
+
+Canonical URL: https://jsonformatter.varada.me/
+Author: Varadaraj Acharya
+Category: Developer Tool / Web Application
+Pricing: Free, no ads, no tracking, no sign-up required
+
+## Core Capabilities
+- **Format / Beautify JSON**: Pretty-prints valid JSON with 2-space, 4-space, or tab indentation and syntax highlighting.
+- **Minify JSON**: Compresses JSON by stripping all unnecessary whitespace and line breaks.
+- **Sort Keys**: Recursively sorts JSON object keys alphabetically for clean diffs.
+- **Validate JSON & Live Stats**: Parses input in real time using native `JSON.parse`, displays Valid/Invalid status, byte size, and line counts.
+- **Code Folding & Search**: Fold All / Unfold All controls, bracket matching, and in-editor find & replace (`Ctrl+F` / `Cmd+F`, `Ctrl+H` / `Cmd+H`, `Ctrl+G` / `Cmd+G`).
+- **Import & Export**: Upload or drag-and-drop `.json` files, load sample JSON, one-click copy to clipboard, and download as `data.json`.
+- **Accessibility & Comfort**: Dark and light themes, adjustable editor font size (8px–32px), keyboard-accessible controls.
+
+## Privacy & Security
+- All JSON parsing, formatting, and minification runs locally in the user's browser.
+- No JSON data is transmitted to any server, logged, or stored remotely.
+
+## Quick Answers (FAQ)
+- **How do I format JSON?** Paste raw JSON into the left editor and click **Format** to view indented, syntax-highlighted JSON on the right.
+- **How do I minify JSON?** Paste JSON into the left editor and click **Minify** to generate compact single-line JSON.
+- **Is my JSON data private?** Yes. Processing is 100% client-side in your browser with zero ads or server uploads.
